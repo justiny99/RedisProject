@@ -141,30 +141,6 @@ enum {
 
 static std::map<std::string, std::string> g_data;
 
-struct HNode {
-    HNode *next = NULL;
-    uint64_t hcode = 0; // hash value
-};
-
-struct HTab {
-    HNode **tab = NULL; // array of slots
-    size_t mask = 0; // power of 2 size array, 2^n - 1
-    size_t size = 0; // number of keys
-}
-
-static void h_init(Htab *htab, size_t n) {
-    assert(n > 0 && (n & (n - 1)) == 0); // n must be power of 2
-    htab->tab = (HNode **)calloc(n, sizeof(HNode *));
-    htab->mask = n - 1;
-    htab->size = 0;
-}
-
-static void h_insert(Htab *htab, HNode *node) {
-    // hash
-    // insert
-    size_t pos = node->hcode & htab->mask; // node-> hcode & (n-1)
-}
-
 static void do_request(std::vector<std::string> &cmd, std::vector<uint8_t> &out) {
     uint32_t len = 4;
     uint32_t status = RES_OK;
